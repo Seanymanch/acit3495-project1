@@ -14,6 +14,7 @@ spec:
       labels:
         app: auth
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: auth
           image: ghcr.io/__OWNER__/acit3495-auth:__TAG__
@@ -28,14 +29,14 @@ spec:
           volumeMounts:
             - {name: app-secrets, mountPath: /run/secrets, readOnly: true}
           startupProbe:
-            httpGet: {path: /live, port: 8000}
+            tcpSocket: {port: 8000}
             periodSeconds: 5
             failureThreshold: 30
           readinessProbe:
             httpGet: {path: /health, port: 8000}
             periodSeconds: 10
           livenessProbe:
-            httpGet: {path: /live, port: 8000}
+            tcpSocket: {port: 8000}
             periodSeconds: 20
           resources:
             requests: {cpu: 100m, memory: 128Mi}
@@ -73,6 +74,7 @@ spec:
     metadata:
       labels: {app: analytics}
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: analytics
           image: ghcr.io/__OWNER__/acit3495-analytics:__TAG__
@@ -90,14 +92,14 @@ spec:
           volumeMounts:
             - {name: app-secrets, mountPath: /run/secrets, readOnly: true}
           startupProbe:
-            httpGet: {path: /live, port: 8000}
+            tcpSocket: {port: 8000}
             periodSeconds: 5
             failureThreshold: 30
           readinessProbe:
             httpGet: {path: /health, port: 8000}
             periodSeconds: 10
           livenessProbe:
-            httpGet: {path: /live, port: 8000}
+            tcpSocket: {port: 8000}
             periodSeconds: 20
           resources:
             requests: {cpu: 150m, memory: 128Mi}
@@ -135,6 +137,7 @@ spec:
     metadata:
       labels: {app: enter-data}
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: enter-data
           image: ghcr.io/__OWNER__/acit3495-enter-data:__TAG__
@@ -153,14 +156,14 @@ spec:
           volumeMounts:
             - {name: app-secrets, mountPath: /run/secrets, readOnly: true}
           startupProbe:
-            httpGet: {path: /live, port: 5000}
+            tcpSocket: {port: 5000}
             periodSeconds: 5
             failureThreshold: 30
           readinessProbe:
             httpGet: {path: /health, port: 5000}
             periodSeconds: 10
           livenessProbe:
-            httpGet: {path: /live, port: 5000}
+            tcpSocket: {port: 5000}
             periodSeconds: 20
           resources:
             requests: {cpu: 150m, memory: 128Mi}
@@ -197,6 +200,7 @@ spec:
     metadata:
       labels: {app: show-results}
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: show-results
           image: ghcr.io/__OWNER__/acit3495-show-results:__TAG__
@@ -212,14 +216,14 @@ spec:
           volumeMounts:
             - {name: app-secrets, mountPath: /run/secrets, readOnly: true}
           startupProbe:
-            httpGet: {path: /live, port: 3000}
+            tcpSocket: {port: 3000}
             periodSeconds: 5
             failureThreshold: 30
           readinessProbe:
             httpGet: {path: /health, port: 3000}
             periodSeconds: 10
           livenessProbe:
-            httpGet: {path: /live, port: 3000}
+            tcpSocket: {port: 3000}
             periodSeconds: 20
           resources:
             requests: {cpu: 100m, memory: 128Mi}

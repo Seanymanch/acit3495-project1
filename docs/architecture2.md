@@ -1,6 +1,6 @@
 # Architecture and design decisions
 
-![Cloud Kubernetes architecture](architecture.png)
+![Cloud Kubernetes architecture](architecture2.png)
 
 Source is `architecture.dot` and editable using Graphviz (`dot -Tpng docs/architecture.dot -o docs/architecture.png`).
 

@@ -22,3 +22,5 @@ addons:
   - name: metrics-server
   - name: aws-ebs-csi-driver
   - name: eks-pod-identity-agent
+  - name: metrics-server
+  - name: aws-ebs-csi-driver

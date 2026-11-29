@@ -1,0 +1,155 @@
+{
+    "metrics": {
+        "vus_max": {
+            "value": 36,
+            "min": 36,
+            "max": 36
+        },
+        "http_req_blocked": {
+            "max": 24.9585,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.012573408052541405,
+            "min": 0,
+            "med": 0
+        },
+        "transaction_failure_rate": {
+            "passes": 0,
+            "fails": 3502,
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 14008,
+            "rate": 33.20057638390589
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 2.991,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0028143703597944022,
+            "min": 0
+        },
+        "http_req_waiting": {
+            "max": 7033.7226,
+            "p(90)": 1825.7912000000003,
+            "p(95)": 2690.4352599999993,
+            "avg": 613.3670391704726,
+            "min": 13.5729,
+            "med": 214.214
+        },
+        "submit_seconds": {
+            "avg": 0.15026254871501998,
+            "min": 0.0135729,
+            "med": 0.08891389999999999,
+            "max": 3.9685832999999997,
+            "p(90)": 0.3114881,
+            "p(95)": 0.3859485249999999
+        },
+        "http_req_sending": {
+            "avg": 0.03177095945174182,
+            "min": 0,
+            "med": 0,
+            "max": 24.1923,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus": {
+            "min": 1,
+            "max": 36,
+            "value": 12
+        },
+        "data_sent": {
+            "count": 4520670,
+            "rate": 10714.509540364923
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_receiving": {
+            "med": 0,
+            "max": 285.3004,
+            "p(90)": 1.5624100000000007,
+            "p(95)": 4.762254999999998,
+            "avg": 0.8885378212450031,
+            "min": 0
+        },
+        "http_req_duration": {
+            "p(90)": 1825.7912000000003,
+            "p(95)": 2691.5292249999998,
+            "avg": 614.287347951171,
+            "min": 13.5729,
+            "med": 215.35219999999998,
+            "max": 7033.7226
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 14008,
+            "value": 0
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 7004,
+            "value": 1
+        },
+        "data_received": {
+            "count": 22697346,
+            "rate": 53795.32906802833
+        },
+        "iteration_duration": {
+            "max": 11253.4197,
+            "p(90)": 5574.73725,
+            "p(95)": 6216.09054,
+            "avg": 2658.604403112508,
+            "min": 478.4704,
+            "med": 1946.4849
+        },
+        "iterations": {
+            "count": 3502,
+            "rate": 8.300144095976473
+        },
+        "login_seconds": {
+            "avg": 0.7113109998286703,
+            "min": 0.0150688,
+            "med": 0.2494304,
+            "max": 5.984116,
+            "p(90)": 2.2350502400000005,
+            "p(95)": 3.0478510649999997
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 13.5729,
+            "med": 215.35219999999998,
+            "max": 7033.7226,
+            "p(90)": 1825.7912000000003,
+            "p(95)": 2691.5292249999998,
+            "avg": 614.287347951171
+        }
+    },
+    "root_group": {
+        "checks": {
+            "authenticated entry page": {
+                "path": "::authenticated entry page",
+                "id": "53a57f655abf3332ee65a5ae0fd5b371",
+                "passes": 3502,
+                "fails": 0,
+                "name": "authenticated entry page"
+            },
+            "DB write and analytics refresh": {
+                "passes": 3502,
+                "fails": 0,
+                "name": "DB write and analytics refresh",
+                "path": "::DB write and analytics refresh",
+                "id": "8bd5474e81ecb185a5e2de2dcb35bfae"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}
