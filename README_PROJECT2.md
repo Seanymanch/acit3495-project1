@@ -137,32 +137,3 @@ For a live watch in an extra terminal:
 kubectl -n acit3495 get hpa auth-hpa -w
 kubectl -n acit3495 get pods -l app=auth -w
 ```
-
-## Step 7: Prepare measured report, presentation, and screenshots
-
-```powershell
-python scripts/create_report.py
-python scripts/create_presentation.py
-```
-
-These programs use actual evidence files when present. Before cloud experiments, they show clear `NOT YET MEASURED` markers instead of fictional data. Take the seven screenshots listed in `docs/demo-script.md`, put them under `evidence/`, and add your **observed** comparison, timestamps and bottlenecks to the report/deck. You can export the final report to PDF in Word if your instructor wants PDF.
-
-Open `docs/Technical_Report.docx`, `docs/Project2_Presentation.pptx`, `docs/architecture.png`, `docs/demo-script.md`, `docs/rubric-map.md`. The `docs/results-guide.md` explains each analysis question and how to interpret k6 vs CPU data.
-
-## Step 8: Demo and cleanup (prevent AWS charges)
-
-Use `docs/demo-script.md` during the demo. When grading is finished and you have saved all evidence, destroy the **entire project cluster**:
-
-```powershell
-eksctl delete cluster -f cloud/eksctl-cluster.yaml
-```
-
-This permanently deletes cluster resources and can destroy the database contents on their EBS volumes. Verify there are no leftover EBS volumes, LoadBalancers, and CloudFormation resources in AWS. Deleting your local project directory does NOT stop cloud billing.
-
-## Assumptions / honest limitations
-
-1. The included full Project 1 source is the prior `ACIT3495_Option1_Starter.zip` archive available from your saved files. If your team's actual private GitHub repository has newer code, reconcile the repo before pushing/deploying the four images.
-2. AWS credentials, running cluster, GHCR access and real measurements are **not included** and cannot be fabricated in a ZIP.
-3. EKS add-on IAM permissions and public LoadBalancer features vary by account. The optional public services require cloud LB support and should only be enabled briefly for the demo.
-4. The current app uses individual synchronous analytics recalculation after writes. MySQL/MongoDB are single-replica stateful components, and HPA only scales auth; that can expose bottlenecks under heavy traffic, which is useful to discuss in the required analysis.
-5. The source uses demo HTTP cookies with `COOKIE_SECURE=false` for local port forwarding. This package is for an academic test, not production security.
